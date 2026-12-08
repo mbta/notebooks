@@ -4,6 +4,7 @@ __generated_with = "0.26.1"
 app = marimo.App(
     width="medium",
     app_title="Data Investigations with Marimo",
+    layout_file="layouts/notebook.slides.json",
     css_file="style.css",
 )
 
@@ -16,6 +17,7 @@ with app.setup(hide_code=True):
     import leafmap
     import geopandas as gpd
     import pandas as pd
+    import duckdb
 
     from datetime import datetime, timezone, timedelta
 
@@ -247,17 +249,27 @@ def _(approx_slope, built_the_chart):
 
 
 @app.cell
-def _(status_code):
-    import requests
+def _():
+    _df = mo.sql(
+        f"""
+        CREATE TABLE stops AS
+        SELECT
+            *
+        FROM
+            READ_PARQUET(
+                'https://performancedata.mbta.com/lamp/gtfs_archive/2026/stops.parquet'
+            );
 
-    routes_response = requests.get("https://api-v3.mbta.com/routes")
-    if routes_response.status_code != 200:
-        raise f"Received HTTP {status_code} from V3 API when fetching routes"
-    json = routes_response.json()
-    routes = []
-    for route in json["data"]:
-        routes.append(route["id"])
-    return (routes,)
+        CREATE TABLE routes AS
+        SELECT
+            *
+        FROM
+            READ_PARQUET(
+                'https://performancedata.mbta.com/lamp/gtfs_archive/2026/routes.parquet'
+            );
+
+        """
+    )
 
 
 @app.cell
@@ -267,11 +279,12 @@ def _(routes):
     environment_ui = mo.ui.dropdown(['prod', 'dev-green'], label="LAMP Environment (bus / CR are prod only)", value="prod")
     yesterday = datetime.now() - timedelta(days=1)
 
+    route_ids = [row[0] for row in duckdb.sql("SELECT DISTINCT route_id FROM routes WHERE route_desc != 'Rail Replacement Bus' AND route_id NOT LIKE 'Shuttle%' ORDER BY route_sort_order").fetchall()]
+
     date_ui = mo.ui.date(label="Service Date", value=yesterday.date())
     range = mo.ui.date_range()
-    route_id_ui = mo.ui.dropdown([''] + routes, label="Route", value="Mattapan")
+    route_id_ui = mo.ui.dropdown([''] + route_ids, label="Route", value="Orange")
     vehicle_id_ui = mo.ui.text(label="Vehicle ID (blank for any)", value="")
-
     return (
         date_ui,
         environment_info,
@@ -282,18 +295,10 @@ def _(routes):
 
 
 @app.cell
-def _():
-    _df = mo.sql(
-        f"""
-        CREATE TABLE stops AS
-        SELECT
-            *
-        FROM
-            READ_PARQUET(
-                'https://performancedata.mbta.com/lamp/gtfs_archive/2026/stops.parquet'
-            ) 
-        """
-    )
+def _(date_ui):
+    time_ui = mo.ui.datetime(label="Time", value=datetime(day=date_ui.value.day, month=date_ui.value.month, year=date_ui.value.year, hour=12))
+    seconds_slider = mo.ui.slider(start=0, stop=60, debounce=True, label="Minutes")
+    return seconds_slider, time_ui
 
 
 @app.cell
@@ -429,30 +434,6 @@ def _(
         """
     )
     return (tu_df,)
-
-
-@app.cell
-def _():
-    _df = mo.sql(f"""
-    SELECT * FROM "lamp"."BUS_VEHICLE_POSITIONS" LIMIT 100
-    """)
-
-
-@app.cell
-def _():
-    vp_df = mo.sql(
-        f"""
-
-        """
-    )
-    return (vp_df,)
-
-
-@app.cell
-def _(date_ui):
-    time_ui = mo.ui.datetime(label="Time", value=datetime(day=date_ui.value.day, month=date_ui.value.month, year=date_ui.value.year, hour=12))
-    seconds_slider = mo.ui.slider(start=0, stop=60, debounce=True, label="Minutes")
-    return seconds_slider, time_ui
 
 
 @app.cell

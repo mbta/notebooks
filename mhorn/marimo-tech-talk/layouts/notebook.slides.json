@@ -2,49 +2,41 @@
   "type": "slides",
   "data": {
     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
+      {},
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
       {
         "type": "skip"
       },
       {},
       {},
-      {
-        "type": "sub-slide"
-      },
-      {
-        "type": "sub-slide"
-      },
-      {},
-      {
-        "type": "sub-slide"
-      },
-      {
-        "type": "sub-slide"
-      },
-      {
-        "type": "sub-slide",
-        "speakerNotes": "dependency information allows for both nonlinear execution and automatic rerunning"
-      },
       {},
       {},
-      {
-        "type": "sub-slide"
-      },
-      {
-        "type": "sub-slide"
-      },
-      {
-        "type": "sub-slide"
-      },
-      {
-        "type": "sub-slide"
-      },
-      {},
-      {
-        "speakerNotes": "fun fact: fishing in Final Fantasy XIV lets you catch this"
-      }
+      {}
     ],
-    "deck": {
-      "verticalAlign": "center"
-    }
+    "deck": {}
   }
 }

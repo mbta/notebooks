@@ -1,0 +1,48 @@
+{
+  "type": "slides",
+  "data": {
+    "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
+      {},
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
+      {},
+      {
+        "showCode": true
+      },
+      {
+        "showCode": false
+      },
+      {},
+      {},
+      {},
+      {}
+    ],
+    "deck": {}
+  }
+}

@@ -33,12 +33,12 @@
     },
     {
       "id": "vblA",
-      "code_hash": "37677ae0da1e291cdf58ae26eebd74fd",
+      "code_hash": "58c5c89175dc81ff8f4b399eb04bd2f4",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='vblA-0' random-id='6168ad38-af86-68e0-ba0f-6842736a4188'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;car_series&#92;&quot;:&#92;&quot;19&#92;&quot;,&#92;&quot;count&#92;&quot;:1710},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;18&#92;&quot;,&#92;&quot;count&#92;&quot;:952},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;17&#92;&quot;,&#92;&quot;count&#92;&quot;:688},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;15&#92;&quot;,&#92;&quot;count&#92;&quot;:59},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;16&#92;&quot;,&#92;&quot;count&#92;&quot;:15}&#93;&quot;' data-total-rows='5' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;car_series&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;count&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='vblA-0' random-id='3376a7a4-21ec-4030-cfa5-7f72adbcbd5f'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;car_series&#92;&quot;:&#92;&quot;19&#92;&quot;,&#92;&quot;count&#92;&quot;:1464},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;18&#92;&quot;,&#92;&quot;count&#92;&quot;:865},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;17&#92;&quot;,&#92;&quot;count&#92;&quot;:613},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;15&#92;&quot;,&#92;&quot;count&#92;&quot;:74},{&#92;&quot;car_series&#92;&quot;:&#92;&quot;16&#92;&quot;,&#92;&quot;count&#92;&quot;:45}&#93;&quot;' data-total-rows='5' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;car_series&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;count&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
@@ -46,12 +46,12 @@
     },
     {
       "id": "oNgw",
-      "code_hash": "9bac807b6ea1b14e730d10d779178a57",
+      "code_hash": "1202cf7ac9b0b6f23e7c62f3c5701ed0",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='oNgw-0' random-id='bb4c605b-5e10-7254-0bfe-6d02eb9c1f07'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70065&#92;&quot;,&#92;&quot;count&#92;&quot;:444},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70096&#92;&quot;,&#92;&quot;count&#92;&quot;:233},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70061&#92;&quot;,&#92;&quot;count&#92;&quot;:184},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70083&#92;&quot;,&#92;&quot;count&#92;&quot;:182},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70063&#92;&quot;,&#92;&quot;count&#92;&quot;:174},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70094&#92;&quot;,&#92;&quot;count&#92;&quot;:170},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;Alewife-02&#92;&quot;,&#92;&quot;count&#92;&quot;:149},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70067&#92;&quot;,&#92;&quot;count&#92;&quot;:148},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;Alewife-01&#92;&quot;,&#92;&quot;count&#92;&quot;:142},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70068&#92;&quot;,&#92;&quot;count&#92;&quot;:91}&#93;&quot;' data-total-rows='48' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;vehicle_stop_id&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;count&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='oNgw-0' random-id='2d108c4b-dca6-7b24-903a-7299200e5dae'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70065&#92;&quot;,&#92;&quot;count&#92;&quot;:401},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70096&#92;&quot;,&#92;&quot;count&#92;&quot;:204},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70061&#92;&quot;,&#92;&quot;count&#92;&quot;:187},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;Alewife-02&#92;&quot;,&#92;&quot;count&#92;&quot;:176},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70083&#92;&quot;,&#92;&quot;count&#92;&quot;:170},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70094&#92;&quot;,&#92;&quot;count&#92;&quot;:160},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70063&#92;&quot;,&#92;&quot;count&#92;&quot;:153},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70067&#92;&quot;,&#92;&quot;count&#92;&quot;:152},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;Alewife-01&#92;&quot;,&#92;&quot;count&#92;&quot;:126},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70075&#92;&quot;,&#92;&quot;count&#92;&quot;:82}&#93;&quot;' data-total-rows='48' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;vehicle_stop_id&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;count&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
@@ -59,6 +59,19 @@
     },
     {
       "id": "fWeZ",
+      "code_hash": "dab117c555b7011841ee04bd6b34409c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='fWeZ-0' random-id='85f8554d-de6c-2584-c4fa-57292031c524'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70003&#92;&quot;,&#92;&quot;count&#92;&quot;:417},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70034&#92;&quot;,&#92;&quot;count&#92;&quot;:358},{&#92;&quot;vehicle_stop_id&#92;&quot;:null,&#92;&quot;count&#92;&quot;:170},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70032&#92;&quot;,&#92;&quot;count&#92;&quot;:145},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70278&#92;&quot;,&#92;&quot;count&#92;&quot;:115},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70031&#92;&quot;,&#92;&quot;count&#92;&quot;:108},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70007&#92;&quot;,&#92;&quot;count&#92;&quot;:108},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70015&#92;&quot;,&#92;&quot;count&#92;&quot;:105},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70027&#92;&quot;,&#92;&quot;count&#92;&quot;:105},{&#92;&quot;vehicle_stop_id&#92;&quot;:&#92;&quot;70029&#92;&quot;,&#92;&quot;count&#92;&quot;:101}&#93;&quot;' data-total-rows='43' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;vehicle_stop_id&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;count&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "UwHn",
       "code_hash": null,
       "outputs": [],
       "console": []

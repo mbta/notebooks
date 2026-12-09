@@ -38,8 +38,8 @@ def _(mo):
         FROM
             lamp.main.read_ymd(
             	"RT_VEHICLE_POSITIONS", 
-        		DATE '2026-11-17', 
-        		DATE '2026-11-18'
+        		DATE '2026-11-18', 
+        		DATE '2026-11-19'
             )
         WHERE
             "vehicle_vehicle_label" != "vehicle_multi_carriage_details"[1].label
@@ -62,12 +62,36 @@ def _(mo):
         FROM
             lamp.main.read_ymd(
             	"RT_VEHICLE_POSITIONS", 
-        		DATE '2026-11-17', 
-        		DATE '2026-11-18'
+        		DATE '2026-11-18', 
+        		DATE '2026-11-19'
             )
         WHERE
             "vehicle_vehicle_label" != "vehicle_multi_carriage_details"[1].label
             AND "vehicle_vehicle_id" LIKE 'R-%'
+        GROUP BY
+            "vehicle_stop_id"
+        ORDER BY
+            COUNT(*) DESC;
+        """
+    )
+
+
+@app.cell
+def _(mo):
+    _df = mo.sql(
+        f"""
+        SELECT
+            "vehicle_stop_id",
+            COUNT(*) count
+        FROM
+            lamp.main.read_ymd(
+            	"RT_VEHICLE_POSITIONS", 
+        		DATE '2026-11-18', 
+        		DATE '2026-11-19'
+            )
+        WHERE
+            "vehicle_vehicle_label" != "vehicle_multi_carriage_details"[1].label
+            AND "vehicle_vehicle_id" LIKE 'O-%'
         GROUP BY
             "vehicle_stop_id"
         ORDER BY

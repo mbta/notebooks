@@ -104,6 +104,30 @@ def _(mo):
 def _(mo):
     _df = mo.sql(
         f"""
+        SELECT
+            "vehicle_vehicle_id",
+            COUNT(*) count
+        FROM
+            lamp.main.read_ymd(
+            	"RT_VEHICLE_POSITIONS", 
+        		DATE '2026-11-18', 
+        		DATE '2026-11-19'
+            )
+        WHERE
+            "vehicle_vehicle_label" != "vehicle_multi_carriage_details"[1].label
+            AND "vehicle_vehicle_id" LIKE 'R-%'
+        GROUP BY
+        	"vehicle_vehicle_id"
+        ORDER BY
+        	COUNT(*) DESC
+        """
+    )
+
+
+@app.cell
+def _(mo):
+    _df = mo.sql(
+        f"""
         CREATE OR REPLACE TABLE subwayside_consist AS SELECT _time AS time, vehicle_id, consist_list::JSON::VARCHAR[] AS consist FROM read_csv("/Users/emaldonado/Downloads/subwayside_consists_1118.csv");
         """
     )

@@ -101,6 +101,52 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    _df = mo.sql(
+        f"""
+        CREATE OR REPLACE TABLE subwayside_consist AS SELECT _time AS time, vehicle_id, consist_list::JSON::VARCHAR[] AS consist FROM read_csv("/Users/emaldonado/Downloads/subwayside_consists_1118.csv");
+        """
+    )
+
+
+@app.cell
+def _(mo, subwayside_consist):
+    _df = mo.sql(
+        f"""
+        SELECT * FROM subwayside_consist;
+        """
+    )
+
+
+@app.cell
+def _(mo, subwayside_consist):
+    _df = mo.sql(
+        f"""
+        SELECT
+            rt_vehicle_positions.vehicle_vehicle_id,
+            to_timestamp(rt_vehicle_positions.feed_timestamp),
+            rt_vehicle_positions.vehicle_vehicle_label,
+            rt_vehicle_positions.vehicle_multi_carriage_details,
+            subwayside_consist.consist AS matched_consist,
+            subwayside_consist.time AS matched_time
+        FROM
+            lamp.main.read_ymd(
+            	"RT_VEHICLE_POSITIONS", 
+        		DATE '2026-11-18', 
+        		DATE '2026-11-19'
+            ) AS rt_vehicle_positions
+        ASOF LEFT JOIN subwayside_consist
+            ON subwayside_consist.vehicle_id = rt_vehicle_positions.vehicle_vehicle_id
+            AND subwayside_consist.time <= to_timestamp(rt_vehicle_positions.feed_timestamp)
+        WHERE
+            "vehicle_vehicle_label" != "vehicle_multi_carriage_details"[1].label
+            AND "vehicle_vehicle_label" LIKE '19%'
+            AND "vehicle_vehicle_id" LIKE 'R-%'
+        """
+    )
+
+
+@app.cell
 def _():
     return
 

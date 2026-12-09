@@ -146,12 +146,14 @@ def _(mo, subwayside_consist):
 def _(mo, subwayside_consist):
     _df = mo.sql(
         f"""
+        -- Find cases of disagreements between the vehicle label and the first element of the VP's
+        -- consist that are NOT attributable to the most recent Subwayside consist for that vehicle.
         SELECT
             rt_vehicle_positions.vehicle_vehicle_id,
             to_timestamp(rt_vehicle_positions.feed_timestamp),
             rt_vehicle_positions.vehicle_vehicle_label,
-            rt_vehicle_positions.vehicle_multi_carriage_details,
-            subwayside_consist.consist AS matched_consist,
+            rt_vehicle_positions.vehicle_multi_carriage_details[1].label AS vp_consist_lead_car,
+            subwayside_consist.consist[1] AS subwayside_lead_car,
             subwayside_consist.time AS matched_time
         FROM
             lamp.main.read_ymd(
@@ -166,6 +168,7 @@ def _(mo, subwayside_consist):
             "vehicle_vehicle_label" != "vehicle_multi_carriage_details"[1].label
             AND "vehicle_vehicle_label" LIKE '19%'
             AND "vehicle_vehicle_id" LIKE 'R-%'
+        	AND subwayside_consist.consist[1] != rt_vehicle_positions.vehicle_multi_carriage_details[1].label
         """
     )
 

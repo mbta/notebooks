@@ -148,6 +148,7 @@ def _(mo, subwayside_consist):
         f"""
         -- Find cases of disagreements between the vehicle label and the first element of the VP's
         -- consist that are NOT attributable to the most recent Subwayside consist for that vehicle.
+        -- Limited to just 19xx cars as those are the only ones on the RL that get Subwayside data.
         SELECT
             rt_vehicle_positions.vehicle_vehicle_id,
             to_timestamp(rt_vehicle_positions.feed_timestamp),

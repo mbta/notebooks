@@ -112,7 +112,8 @@ def _(end_date, start_date):
             lamp.read_ymd (
                 "RT_TRIP_UPDATES",
                 DATE '{start_date}',
-                DATE '{end_date}'
+                Date("2026-12-11")
+               /* DATE '{end_date}'*/
             )
         WHERE
             trip_update_trip_revenue = True
@@ -165,6 +166,7 @@ def _(end_date, routes, start_date):
             AND gtfs_end_date >= STRFTIME('{start_date}'::date, '%Y%m%d')::int
             AND route_id IN (SELECT route_id FROM routes)
         	AND direction_id = 0;
+        SELECT * FROM trips LIMIT 10
 
         """
     )
@@ -198,66 +200,70 @@ def _(end_date, start_date, trips):
     _df = mo.sql(
         f"""
         CREATE OR REPLACE TABLE service_dates AS
-        SELECT
-            service_id,
-            range::DATE AS service_date,
-        FROM
-            READ_PARQUET(
-                'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar.parquet'
-            ) AS calendar
-            CROSS JOIN range(
-                STRPTIME(start_date::TEXT, '%Y%m%d')::DATE,
-                STRPTIME(end_date::TEXT, '%Y%m%d')::DATE,
-                INTERVAL '1' DAY
-            )
-        WHERE
-            service_date >= DATE '{start_date}'
-            AND service_date < DATE '{end_date}'
-            AND STRPTIME(gtfs_active_date::TEXT, '%Y%m%d')::DATE <= service_date
-            AND STRPTIME(gtfs_end_date::TEXT, '%Y%m%d')::DATE >= service_date
-            AND service_id IN (
                 SELECT
-                    service_id
+                    trips.trip_id,
+                    trips.service_id,
+                    range::DATE AS service_date
                 FROM
                     trips
-            )
-            AND (
-                CASE
-                    WHEN dayname(range) = 'Sunday' THEN sunday
-                    WHEN dayname(range) = 'Monday' THEN monday
-                    WHEN dayname(range) = 'Tuesday' THEN tuesday
-                    WHEN dayname(range) = 'Wednesday' THEN wednesday
-                    WHEN dayname(range) = 'Thursday' THEN thursday
-                    WHEN dayname(range) = 'Friday' THEN friday
-                    WHEN dayname(range) = 'Saturday' THEN saturday
-                END
-            ) = 1
-        EXCEPT
-        SELECT
-            service_id,
-            STRPTIME(date::TEXT, '%Y%m%d')::DATE AS service_date
-        FROM
-            'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet'
-        WHERE
-            exception_type = 2
-            AND gtfs_active_date <= date
-            AND gtfs_end_date >= date
-            AND service_date >= DATE '{start_date}'
-            AND service_date < DATE '{end_date}'
-        UNION
-        SELECT
-            service_id,
-            STRPTIME(date::TEXT, '%Y%m%d')::DATE AS service_date
-        FROM
-            'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet'
-        WHERE
-            exception_type = 1
-            AND gtfs_active_date <= date
-            AND gtfs_end_date >= date
-            AND service_date >= DATE '{start_date}'
-            AND service_date < DATE '{end_date}';
-
-        SELECT * FROM service_dates 
+                    LEFT JOIN
+                    READ_PARQUET(
+                        'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar.parquet'
+                    ) AS calendar
+                        ON trips.service_id = calendar.service_id
+                    CROSS JOIN range(
+                        STRPTIME(calendar.start_date::TEXT, '%Y%m%d')::DATE,
+                        STRPTIME(calendar.end_date::TEXT, '%Y%m%d')::DATE + INTERVAL '1' DAY,
+                        INTERVAL '1' DAY
+                    )
+                WHERE
+                    service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}'
+                    AND STRFTIME(service_date, '%Y%m%d')::int
+                        BETWEEN calendar.gtfs_active_date AND calendar.gtfs_end_date
+                    AND STRFTIME(service_date, '%Y%m%d')::int
+                        BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND (
+                        CASE
+                            WHEN dayname(range) = 'Sunday' THEN calendar.sunday
+                            WHEN dayname(range) = 'Monday' THEN calendar.monday
+                            WHEN dayname(range) = 'Tuesday' THEN calendar.tuesday
+                            WHEN dayname(range) = 'Wednesday' THEN calendar.wednesday
+                            WHEN dayname(range) = 'Thursday' THEN calendar.thursday
+                            WHEN dayname(range) = 'Friday' THEN calendar.friday
+                            WHEN dayname(range) = 'Saturday' THEN calendar.saturday
+                        END
+                    )  = 1
+                EXCEPT
+                SELECT
+                    trips.trip_id,
+                    trips.service_id,
+                    STRPTIME(calendar_dates.date::TEXT, '%Y%m%d')::DATE AS service_date
+                FROM
+                    trips
+                    JOIN 'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet' AS calendar_dates
+                        ON trips.service_id = calendar_dates.service_id
+                WHERE
+                    calendar_dates.exception_type = 2
+                    AND calendar_dates.date BETWEEN calendar_dates.gtfs_active_date AND calendar_dates.gtfs_end_date
+                    AND calendar_dates.date BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}'
+                UNION
+                SELECT
+                    trips.trip_id,
+                    trips.service_id,
+                    STRPTIME(calendar_dates.date::TEXT, '%Y%m%d')::DATE AS service_date
+                FROM
+                    trips
+                    JOIN 'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet' AS calendar_dates
+                        ON trips.service_id = calendar_dates.service_id
+                WHERE
+                    calendar_dates.exception_type = 1
+                    AND calendar_dates.date BETWEEN calendar_dates.gtfs_active_date AND calendar_dates.gtfs_end_date
+                    AND calendar_dates.date BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}';
         """
     )
     return
@@ -296,7 +302,8 @@ def _(routes, service_dates, stop_times, trips):
             service_date, routes.route_id, stop_times.trip_id, stop_id;
 
         SELECT * FROM scheduled_times ORDER BY service_date, route_id, trip_id, stop_sequence LIMIT 100
-        """
+        """,
+        output=False
     )
     return
 
@@ -312,7 +319,8 @@ def _(trip_predictions):
 
         SELECT * FROM first_predictions LIMIT 10
 
-        """
+        """,
+        output=False
     )
     return
 
@@ -327,7 +335,8 @@ def _(trip_predictions):
         GROUP BY service_date, trip_id, stop_sequence;
 
         SELECT * FROM delay_predictions LIMIT 10
-        """
+        """,
+        output=False
     )
     return
 
@@ -347,14 +356,15 @@ def _(delay_predictions, first_predictions, scheduled_times):
                 min_feed_timestamp - scheduled_stop_time 
             ) / 60.0 AS how_long_in_feed_before_scheduled_stop_time,
             how_long_in_feed_before_scheduled_stop_time <=0  AS in_feed_before_scheduled,
-            delay_predictions.first_delay IS NOT NULL AND scheduled_times.stop_sequence >= 10 AS had_delay_propagation
+            delay_predictions.first_delay IS NOT NULL AND scheduled_times.stop_sequence > 10 AS had_delay_propagation
 
 
         FROM
             scheduled_times
             LEFT JOIN  first_predictions USING (service_date, trip_id, stop_sequence)
         	LEFT JOIN  delay_predictions USING (service_date, trip_id, stop_sequence);
-        """
+        """,
+        output=False
     )
     return
 
@@ -364,7 +374,8 @@ def _(schedules_and_predictions):
     schedules_and_predictions_analysis_data = mo.sql(
         f"""
         SELECT * FROM schedules_and_predictions
-        """
+        """,
+        output=False
     )
     return (schedules_and_predictions_analysis_data,)
 
@@ -378,17 +389,7 @@ def _():
 
 
 @app.cell
-def _(trips):
-    _df = mo.sql(
-        f"""
-        SELECT * FROM trips  WHERE route_id = 'CR-Providence'
-        """
-    )
-    return
-
-
-@app.cell
-def _(end_date, start_date):
+def _(start_date):
     _df = mo.sql(
         f"""
         SELECT
@@ -407,51 +408,76 @@ def _(end_date, start_date):
             lamp.read_ymd (
                 "RT_TRIP_UPDATES",
                 DATE '{start_date}',
-                DATE '{end_date}'
+                DATE('2026-12-11')
             )
         WHERE
-            trip_update_trip_trip_id = 'FBTieJobPhase17006patch-879276-6331'
-            AND service_date = DATE('2026-11-05')
-            ORDER BY stop_sequence, feed_timestamp asc;
+            trip_update_trip_trip_id = 'NBEA-886528-7129'
+            ORDER BY feed_timestamp desc
+        """
+    )
+    return
+
+
+@app.cell
+def _(trips):
+    _df = mo.sql(
+        f"""
+        SELECT * FROM trips WHERE trip_id = 'NBEA-886528-7129'
+        """
+    )
+    return
+
+
+@app.cell
+def _(end_date, start_date, trips):
+    _df = mo.sql(
+        f"""
+                SELECT
+                    trips.trip_id,
+                    trips.service_id,
+                    range::DATE AS service_date
+                FROM
+                    trips
+                    LEFT JOIN
+                    READ_PARQUET(
+                        'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar.parquet'
+                    ) AS calendar
+                        ON trips.service_id = calendar.service_id
+                    CROSS JOIN range(
+                        STRPTIME(calendar.start_date::TEXT, '%Y%m%d')::DATE,
+                        STRPTIME(calendar.end_date::TEXT, '%Y%m%d')::DATE + INTERVAL '1' DAY,
+                        INTERVAL '1' DAY
+                    )
+                WHERE
+                    service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}'
+                    AND STRFTIME(service_date, '%Y%m%d')::int
+                        BETWEEN calendar.gtfs_active_date AND calendar.gtfs_end_date
+                    AND STRFTIME(service_date, '%Y%m%d')::int
+                        BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND (
+                        CASE
+                            WHEN dayname(range) = 'Sunday' THEN calendar.sunday
+                            WHEN dayname(range) = 'Monday' THEN calendar.monday
+                            WHEN dayname(range) = 'Tuesday' THEN calendar.tuesday
+                            WHEN dayname(range) = 'Wednesday' THEN calendar.wednesday
+                            WHEN dayname(range) = 'Thursday' THEN calendar.thursday
+                            WHEN dayname(range) = 'Friday' THEN calendar.friday
+                            WHEN dayname(range) = 'Saturday' THEN calendar.saturday
+                        END
+                    )  = 1
+        			AND trip_id = 'NBEA-886528-7129'
+       
         """
     )
     return
 
 
 @app.cell(hide_code=True)
-def _(routes, service_dates, stop_times, trips):
+def _(stop_times):
     _df = mo.sql(
         f"""
-        SELECT
-            service_date,
-            arg_min(routes.route_id, coalesce(arrival_time, departure_time)) AS route_id,
-            arg_min(
-                route_short_name,
-                coalesce(arrival_time, departure_time)
-            ) AS route_short_name,
-            arg_min(
-                stop_times.trip_id,
-                coalesce(arrival_time, departure_time)
-            ) AS trip_id,
-            service_date::TIMESTAMP AT TIME ZONE 'America/New_York' + parse_gtfs_time (max(coalesce(arrival_time, departure_time))) AS scheduled_stop_time,
-            arg_min(stop_id, coalesce(arrival_time, departure_time)) AS stop_id,
-            arg_min(
-                stop_sequence,
-                coalesce(arrival_time, departure_time)
-            ) AS stop_sequence,
-        FROM
-            trips
-            NATURAL JOIN service_dates
-            JOIN stop_times ON trips.trip_id = stop_times.trip_id
-            JOIN routes ON trips.route_id = routes.route_id
-            AND STRFTIME(service_date, '%Y%m%d')::int >= routes.gtfs_active_date
-            AND STRFTIME(service_date, '%Y%m%d')::int <= routes.gtfs_end_date
-            WHERE trips.trip_id = 'FBTieJobPhase17006patch-879276-6331'
-            AND service_date = DATE('2026-11-05')
-            AND stop_times.stop_sequence = 10
-        GROUP BY
-            service_date, routes.route_id, stop_times.trip_id, stop_id;
-        ;
+        SELECT * FROM stop_times WHERE trip_id = 'NBEA-886528-7129'
         """
     )
     return
@@ -503,6 +529,7 @@ def _(schedules_and_predictions_analysis_data):
         .transform_joinaggregate(total="sum(Count)")
         .transform_calculate(Percent=alt.datum.Count / alt.datum.total)
         .properties(
+            title="Count of stop time events with pred/status in feed before scheduled departure",
             height=400, width="container", config={"axis": {"grid": False}}
         )
     )
@@ -514,22 +541,20 @@ def _(schedules_and_predictions_analysis_data):
 def _(schedules_and_predictions_analysis_data):
     _df = (
         schedules_and_predictions_analysis_data
-        .filter(pl.col("in_feed_before_scheduled"))
-        .filter(pl.col("had_delay_propagation") == True)
-        .group_by(
-            pl.col("in_feed_before_scheduled")
-            .alias("In feed before scheduled")
-        )
-        .agg(pl.len().alias("Count"))
+            .group_by("service_date", "trip_id")
+            .agg(pl.col("had_delay_propagation").any().alias("Had delay propagation"))
+            .group_by("Had delay propagation")
+            .agg(pl.len().alias("Count"))
+
     )
     _chart = (
         alt.Chart(_df)
         .mark_arc()
         .encode(
-            color=alt.Color(field="In feed before scheduled", type='nominal'),
+            color=alt.Color(field="Had delay propagation", type='nominal'),
             theta=alt.Theta(field="Count", type="quantitative"),
             tooltip=[
-                alt.Tooltip(field="In feed before scheduled"),
+                alt.Tooltip(field="Had delay propagation"),
                 alt.Tooltip(field="Count"),
                 alt.Tooltip(field="Percent", format=".1%"),
             ],
@@ -537,6 +562,7 @@ def _(schedules_and_predictions_analysis_data):
         .transform_joinaggregate(total="sum(Count)")
         .transform_calculate(Percent=alt.datum.Count / alt.datum.total)
         .properties(
+            title="Count of trips with delay propagation",
             height=400, width="container", config={"axis": {"grid": False}}
         )
     )
@@ -581,7 +607,6 @@ def _(schedules_and_predictions_analysis_data):
             tooltip=[
                 alt.Tooltip(field="route_id"),
                 alt.Tooltip(field="proportion_after_scheduled", format=".1%"),
-                alt.Tooltip(field="in_feed_before_scheduled"),
             ],
         )
         .properties(
@@ -590,58 +615,6 @@ def _(schedules_and_predictions_analysis_data):
             title="Relative prevalence of stop times with no prediction/status ever, or first after scheduled departure time",
         )
     )
-    mo.output.append(
-        alt.Chart(_df)
-        .mark_arc()
-        .encode(
-            color=alt.Color(
-                field="route_id", type="nominal", sort=None
-            ),
-            theta=alt.Theta(
-                field="in_feed_after_scheduled", type="quantitative"
-            ),
-            tooltip=[
-                alt.Tooltip(field="route_id"),
-                alt.Tooltip(field="in_feed_after_scheduled"),
-            ],
-        )
-        .properties(
-            height=400,
-            width="container",
-            config={"axis": {"grid": False}},
-            title="Absolute prevalence of stop times with no prediction/status ever, or first after scheduled departure time",
-        )
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(schedules_and_predictions_analysis_data):
-    _col = schedules_and_predictions_analysis_data["how_long_in_feed_before_scheduled_stop_time"]
-    _df = _col.hist(bins=[float(x) for x in range(int(_col.floor().min()), int(_col.ceil().max()) + 1, 1)])
-    _chart = (
-        alt.Chart(_df)
-        .mark_bar()
-        .encode(
-            x=alt.X(
-                field="breakpoint",
-                type="quantitative",
-                title="Minutes before scheduled departure that prediction/status first appeared in feed"
-            ),
-            y=alt.Y(field="count", type="quantitative", title="Stop times"),
-            tooltip=[
-                alt.Tooltip(
-                    field="category",
-                    title="Minutes before scheduled departure that prediction/status first appeared in feed"
-                ),
-                alt.Tooltip(field="count", title="Stop times"),
-            ],
-        )
-        .properties(
-            height=400, width="container", config={"axis": {"grid": True}}
-        )
-    )
-    _chart
     return
 
 

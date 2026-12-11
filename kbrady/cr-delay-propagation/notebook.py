@@ -346,7 +346,7 @@ def _(delay_predictions, first_predictions, scheduled_times):
             total_seconds (
                 min_feed_timestamp - scheduled_stop_time 
             ) / 60.0 AS how_long_in_feed_before_scheduled_stop_time,
-            how_long_in_feed_before_scheduled_stop_time IS NOT NULL AND how_long_in_feed_before_scheduled_stop_time <=0  AS in_feed_before_scheduled,
+            how_long_in_feed_before_scheduled_stop_time <=0  AS in_feed_before_scheduled,
             delay_predictions.first_delay IS NOT NULL AND scheduled_times.stop_sequence >= 10 AS had_delay_propagation
 
 
@@ -418,7 +418,7 @@ def _(end_date, start_date):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(routes, service_dates, stop_times, trips):
     _df = mo.sql(
         f"""
@@ -452,40 +452,13 @@ def _(routes, service_dates, stop_times, trips):
         GROUP BY
             service_date, routes.route_id, stop_times.trip_id, stop_id;
         ;
-        """,
-        output=False
+        """
     )
     return
 
 
 @app.cell
-def _(end_date, start_date):
-    _df = mo.sql(
-        f"""
-        SELECT
-            STRPTIME(trip_update_trip_start_date::TEXT, '%Y%m%d') AS service_date,
-            trip_update_trip_trip_id AS trip_id,
-            trip_update_vehicle_id AS vehicle_id,
-            trip_update_trip_route_id AS route_id,
-            trip_update_stop_time_update_stop_sequence AS stop_sequence,
-            trip_update_stop_time_update_stop_id AS stop_id,
-            trip_update_stop_time_update_boarding_status AS status,
-            to_timestamp(stop_time_update_arrival_time) AS arrival_time,
-            to_timestamp(stop_time_update_departure_time) AS departure_time,
-            to_timestamp(trip_update_timestamp) AS trip_timestamp,
-            to_timestamp(feed_timestamp) AS feed_timestamp
-        FROM
-            lamp.read_ymd (
-                "RT_TRIP_UPDATES",
-                DATE '{start_date}',
-                DATE '{end_date}'
-            )
-        WHERE
-            trip_update_stop_time_update_stop_sequence > 0
-            AND trip_update_stop_time_update_boarding_status = 'Delayed'
-            ORDER BY stop_sequence, feed_timestamp asc;
-        """
-    )
+def _():
     return
 
 
@@ -509,6 +482,40 @@ def _(date_range):
 def _(schedules_and_predictions_analysis_data):
     _df = (
         schedules_and_predictions_analysis_data
+        .group_by(
+            pl.col("in_feed_before_scheduled")
+            .alias("In feed before scheduled")
+        )
+        .agg(pl.len().alias("Count"))
+    )
+    _chart = (
+        alt.Chart(_df)
+        .mark_arc()
+        .encode(
+            color=alt.Color(field="In feed before scheduled", type='nominal'),
+            theta=alt.Theta(field="Count", type="quantitative"),
+            tooltip=[
+                alt.Tooltip(field="In feed before scheduled"),
+                alt.Tooltip(field="Count"),
+                alt.Tooltip(field="Percent", format=".1%"),
+            ],
+        )
+        .transform_joinaggregate(total="sum(Count)")
+        .transform_calculate(Percent=alt.datum.Count / alt.datum.total)
+        .properties(
+            height=400, width="container", config={"axis": {"grid": False}}
+        )
+    )
+    _chart
+    return
+
+
+@app.cell
+def _(schedules_and_predictions_analysis_data):
+    _df = (
+        schedules_and_predictions_analysis_data
+        .filter(pl.col("in_feed_before_scheduled"))
+        .filter(pl.col("had_delay_propagation") == True)
         .group_by(
             pl.col("in_feed_before_scheduled")
             .alias("In feed before scheduled")
@@ -569,7 +576,7 @@ def _(schedules_and_predictions_analysis_data):
             y=alt.Y(
                 field="proportion_after_scheduled",
                 type="quantitative",
-                title="Proportion of stop times with a prediction first occurring after the scheduled departure time",
+                title="Proportion of stop times with no prediction/status ever, or first after scheduled departure time",
             ),
             tooltip=[
                 alt.Tooltip(field="route_id"),
@@ -580,7 +587,7 @@ def _(schedules_and_predictions_analysis_data):
         .properties(
             height=400,
             width=1800,
-            title="Relative prevalence of predictions first appearing after scheduled departure",
+            title="Relative prevalence of stop times with no prediction/status ever, or first after scheduled departure time",
         )
     )
     mo.output.append(
@@ -602,15 +609,15 @@ def _(schedules_and_predictions_analysis_data):
             height=400,
             width="container",
             config={"axis": {"grid": False}},
-            title="Absolute prevalence of predictions first appearing after scheduled departure",
+            title="Absolute prevalence of stop times with no prediction/status ever, or first after scheduled departure time",
         )
     )
     return
 
 
 @app.cell(hide_code=True)
-def _(block_start_analysis_data):
-    _col = block_start_analysis_data["minutes_of_predictions_with_no_vehicle_ever_assigned"]
+def _(schedules_and_predictions_analysis_data):
+    _col = schedules_and_predictions_analysis_data["how_long_in_feed_before_scheduled_stop_time"]
     _df = _col.hist(bins=[float(x) for x in range(int(_col.floor().min()), int(_col.ceil().max()) + 1, 1)])
     _chart = (
         alt.Chart(_df)
@@ -619,54 +626,15 @@ def _(block_start_analysis_data):
             x=alt.X(
                 field="breakpoint",
                 type="quantitative",
-                title="Minutes of predictions where no vehicle was ever later assigned"
+                title="Minutes before scheduled departure that prediction/status first appeared in feed"
             ),
-            y=alt.Y(field="count", type="quantitative", title="Trips"),
+            y=alt.Y(field="count", type="quantitative", title="Stop times"),
             tooltip=[
                 alt.Tooltip(
                     field="category",
-                    title="Minutes of predictions where no vehicle was ever later assigned"
+                    title="Minutes before scheduled departure that prediction/status first appeared in feed"
                 ),
-                alt.Tooltip(field="count", title="Trips"),
-            ],
-        )
-        .properties(
-            height=400, width="container", config={"axis": {"grid": True}}
-        )
-    )
-    _chart
-    return
-
-
-@app.cell(hide_code=True)
-def _(block_start_analysis_data):
-    _col = block_start_analysis_data.filter(
-        pl.col("route_id").is_in(("712", "713", "714", "716")).not_()
-    )["minutes_of_predictions_with_no_vehicle_ever_assigned"]
-    _df = _col.hist(
-        bins=[
-            float(x)
-            for x in range(
-                int(_col.floor().min()), int(_col.ceil().max()) + 1, 1
-            )
-        ]
-    )
-    _chart = (
-        alt.Chart(_df)
-        .mark_bar()
-        .encode(
-            x=alt.X(
-                field="breakpoint",
-                type="quantitative",
-                title="Minutes of predictions where no vehicle was ever later assigned",
-            ),
-            y=alt.Y(field="count", type="quantitative", title="Trips"),
-            tooltip=[
-                alt.Tooltip(
-                    field="category",
-                    title="Minutes of predictions where no vehicle was ever later assigned",
-                ),
-                alt.Tooltip(field="count", title="Trips"),
+                alt.Tooltip(field="count", title="Stop times"),
             ],
         )
         .properties(

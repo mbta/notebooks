@@ -236,65 +236,71 @@ def _(end_date, start_date, trips):
 def _(end_date, start_date, trips):
     _df = mo.sql(
         f"""
-        CREATE OR REPLACE TABLE service_dates AS
-        SELECT
-            service_id,
-            range::DATE AS service_date,
-        FROM
-            READ_PARQUET(
-                'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar.parquet'
-            ) AS calendar
-            CROSS JOIN range(
-                STRPTIME(start_date::TEXT, '%Y%m%d')::DATE,
-                STRPTIME(end_date::TEXT, '%Y%m%d')::DATE,
-                INTERVAL '1' DAY
-            )
-        WHERE
-            service_date >= DATE '{start_date}'
-            AND service_date < DATE '{end_date}'
-            AND STRPTIME(gtfs_active_date::TEXT, '%Y%m%d')::DATE <= service_date
-            AND STRPTIME(gtfs_end_date::TEXT, '%Y%m%d')::DATE >= service_date
-            AND service_id IN (
+     CREATE OR REPLACE TABLE service_dates AS
                 SELECT
-                    service_id
+                    trips.trip_id,
+                    trips.service_id,
+                    range::DATE AS service_date
                 FROM
                     trips
-            )
-            AND (
-                CASE
-                    WHEN dayname(range) = 'Sunday' THEN sunday
-                    WHEN dayname(range) = 'Monday' THEN monday
-                    WHEN dayname(range) = 'Tuesday' THEN tuesday
-                    WHEN dayname(range) = 'Wednesday' THEN wednesday
-                    WHEN dayname(range) = 'Thursday' THEN thursday
-                    WHEN dayname(range) = 'Friday' THEN friday
-                    WHEN dayname(range) = 'Saturday' THEN saturday
-                END
-            ) = 1
-        EXCEPT
-        SELECT
-            service_id,
-            STRPTIME(date::TEXT, '%Y%m%d')::DATE AS service_date
-        FROM
-            'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet'
-        WHERE
-            exception_type = 2
-            AND gtfs_active_date <= date
-            AND gtfs_end_date >= date
-            AND service_date >= DATE '{start_date}'
-            AND service_date < DATE '{end_date}'
-        UNION
-        SELECT
-            service_id,
-            STRPTIME(date::TEXT, '%Y%m%d')::DATE AS service_date
-        FROM
-            'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet'
-        WHERE
-            exception_type = 1
-            AND gtfs_active_date <= date
-            AND gtfs_end_date >= date
-            AND service_date >= DATE '{start_date}'
-            AND service_date < DATE '{end_date}';
+                    LEFT JOIN
+                    READ_PARQUET(
+                        'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar.parquet'
+                    ) AS calendar
+                        ON trips.service_id = calendar.service_id
+                    CROSS JOIN range(
+                        STRPTIME(calendar.start_date::TEXT, '%Y%m%d')::DATE,
+                        STRPTIME(calendar.end_date::TEXT, '%Y%m%d')::DATE + INTERVAL '1' DAY,
+                        INTERVAL '1' DAY
+                    )
+                WHERE
+                    service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}'
+                    AND STRFTIME(service_date, '%Y%m%d')::int
+                        BETWEEN calendar.gtfs_active_date AND calendar.gtfs_end_date
+                    AND STRFTIME(service_date, '%Y%m%d')::int
+                        BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND (
+                        CASE
+                            WHEN dayname(range) = 'Sunday' THEN calendar.sunday
+                            WHEN dayname(range) = 'Monday' THEN calendar.monday
+                            WHEN dayname(range) = 'Tuesday' THEN calendar.tuesday
+                            WHEN dayname(range) = 'Wednesday' THEN calendar.wednesday
+                            WHEN dayname(range) = 'Thursday' THEN calendar.thursday
+                            WHEN dayname(range) = 'Friday' THEN calendar.friday
+                            WHEN dayname(range) = 'Saturday' THEN calendar.saturday
+                        END
+                    )  = 1
+                EXCEPT
+                SELECT
+                    trips.trip_id,
+                    trips.service_id,
+                    STRPTIME(calendar_dates.date::TEXT, '%Y%m%d')::DATE AS service_date
+                FROM
+                    trips
+                    JOIN 'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet' AS calendar_dates
+                        ON trips.service_id = calendar_dates.service_id
+                WHERE
+                    calendar_dates.exception_type = 2
+                    AND calendar_dates.date BETWEEN calendar_dates.gtfs_active_date AND calendar_dates.gtfs_end_date
+                    AND calendar_dates.date BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}'
+                UNION
+                SELECT
+                    trips.trip_id,
+                    trips.service_id,
+                    STRPTIME(calendar_dates.date::TEXT, '%Y%m%d')::DATE AS service_date
+                FROM
+                    trips
+                    JOIN 'https://performancedata.mbta.com/lamp/gtfs_archive/{start_date.year}/calendar_dates.parquet' AS calendar_dates
+                        ON trips.service_id = calendar_dates.service_id
+                WHERE
+                    calendar_dates.exception_type = 1
+                    AND calendar_dates.date BETWEEN calendar_dates.gtfs_active_date AND calendar_dates.gtfs_end_date
+                    AND calendar_dates.date BETWEEN trips.gtfs_active_date AND trips.gtfs_end_date
+                    AND service_date >= DATE '{start_date}'
+                    AND service_date < DATE '{end_date}';
         """,
         output=False
     )

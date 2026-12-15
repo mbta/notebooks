@@ -1,4 +1,4 @@
-# bus-at-red-light
+# cr-delay-propagation
 
 This is a [Marimo](https://marimo.io/) notebook created by the copier template. It has everything you need for getting started with LAMP and DuckDB
 

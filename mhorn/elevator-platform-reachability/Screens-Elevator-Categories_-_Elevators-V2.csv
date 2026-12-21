@@ -1,0 +1,841 @@
+line,Notes,elevator_id,parent_station,facility_name,alternate_elevator_ids,Station (for Betsy),Edited Alternative Text,Elevator Category
+COMM,1,50,place-WML-0214,Outbound platform to pedestrian bridge,,Framingham,Please proceed to Concord street to cross over to the outbound platform.,2
+COMM,2,51,place-WML-0214,Waverly Street to pedestrian bridge,,Framingham,Please proceed to Concord street to cross over to the outbound platform.,2
+COMM,1,52,place-NEC-2173,Lobby to South Station platform,,Route 128,Please see station personnel for assistance.,5
+COMM,2,53,place-NEC-2173,Lobby to outbound platform,,Route 128,Please see station personnel for assistance.,5
+B,1,701,place-wondl,Main lobby to garage,"702, 703",Wonderland,Use nearby Wonderland Elevator 702 or 703.,1
+B,2,702,place-wondl,Main lobby to garage,"701, 703",Wonderland,Use nearby Wonderland Elevator 701 or 703.,1
+B,3,703,place-wondl,Main lobby to garage,"701, 702",Wonderland,Use nearby Wonderland Elevator 701 or 702.,1
+COMM,,704,place-FR-0253,Track 1 (outbound platform) to pedestrian bridge,,South Acton,,2
+COMM,,705,place-FR-0253,Track 2 (Boston platform) to pedestrian bridge,,South Acton,,2
+B,8,708,place-wondl,"To access the pedestrian bridge from the main lobby, use Wonderland Elevators 701, 702 or 703. Exit the elevator at level 2, then turn left and proceed to the pedestrian bridge. To access the main lobby from the pedestrian bridge, proceed to the parking garage--level 2, and use Wonderland Elevators 701, 702 or 703.","701, 702, 703",Wonderland,"Use Wonderland Elevators 701, 702 or 703 (lobby to pedestrian bridge & garage).",2
+B,1,709,place-wondl,North Shore Road Busway to pedestrian plaza,"701, 702, 703",Wonderland,"Use Wonderland Elevators 701, 702 or 703 (lobby to garage & plaza).",2
+B,2,710,place-wondl,Wonderland platform to pedestrian plaza,"701, 702, 703",Wonderland,"Take ramp to pedestrian bridge and plaza, and elevators 701, 702 and 703.",2
+B,3,711,place-wondl,Ocean Avenue to pedestrian plaza,710,Wonderland,Use Wonderland Elevator 710 (Wonderland platform to plaza). ,2
+B,4,712,place-orhte,Bowdoin platform to paid pedestrian bridge,"713, 715",Orient Heights,Use Elevator 713 (Bennington St busway to pedestrian bridge).,2
+B,5,713,place-orhte,Bennington Street Busway to unpaid pedestrian bridge,"712, 714",Orient Heights,Use Elevator 712 (Bowdoin platform to pedestrian bridge).,2
+B,6,714,place-orhte,Wonderland platform to paid pedestrian bridge,"715, 713",Orient Heights,Use Elevator 715 (Saratoga St busway to pedestrian bridge).,2
+B,7,715,place-orhte,Saratoga Street Busway to unpaid pedestrian bridge,"714, 712",Orient Heights,Use Elevator 714 (Wonderland platform to pedestrian bridge).,2
+O,1,716,place-astao,Foley Street to unpaid lobby,"718, 719",Assembly,Use Assembly Elevator 718 (lobby to Revolution Dr) and then Elevator 719 (south platform to lobby).,2
+O,2,717,place-astao,Platform to Foley Street paid lobby,"718, 719",Assembly,Use Elevator 719 (south platform to lobby) & 718 (lobby to Revolution Dr),2
+O,3,718,place-astao,Revolution Drive to unpaid lobby,"716, 717",Assembly,Use Assembly Elev 717 (north platform to lobby) and 716 (lobby to Foley St).,2
+O,4,719,place-astao,Platform to Revolution Drive paid lobby,"716, 717",Assembly,Use Elevator 717 (north platform to lobby) & 716 (lobby to Foley St).,2
+G,4,720,place-gover,Green Line platform to street,721,Government Center,Use nearby Government Center Elevator 721.,1
+G,5,721,place-gover,Green Line platform to street,720,Government Center,Use nearby Government Center Elevator 720.,1
+B,6,722,place-gover,Blue Line platform to Green Line platform,723,Government Center,Use nearby Government Center Elevator 723.,1
+B,7,723,place-gover,Blue Line platform to Green Line platform,722,Government Center,Use nearby Government Center Elevator 722.,1
+O,8,724,place-forhl,Orange Line platform to Southwest Corridor Park lobby,842,Forest Hills,Use Forest Hills Elevator 842 (Subway platform to main lobby).,2
+COMM,25,725,place-WML-0035,Arthur Street to pedestrian bridge,727,Boston Landing,Use Boston Landing Elevator 727 (Platform to Everett Street).,2
+COMM,26,726,place-WML-0035,Platform to Arthur Street pedestrian bridge,727,Boston Landing,Use Boston Landing Elevator 727 (Platform to Everett Street).,2
+COMM,27,727,place-WML-0035,Platform to Everett Street,"725, 726",Boston Landing,Use Boston Landing Elevator 725 (Arthur Street entrance to pedestrian bridge) and Elevator 726 (Platform to pedestrian bridge).,2
+O,3,728,place-rugg,Lobby to lower busway center platform,848,Ruggles,Use Ruggles Elevator 848 (lobby to lower busway side platform).,2
+"R, COMM",,729,place-brntn,"Busway to Commuter Rail platform, parking garage",730,,"Please use the elevator next to this one, Braintree elevator 730.",1
+"R, COMM",,730,place-brntn,"Busway to Commuter Rail platform, parking garage",729,,"Please use the elevator next to this one, Braintree elevator 729.",1
+"O, G, COMM",9,731,place-north,Passageway to Causeway Street,"912, 732",North Station,Use North Station Elevator 912 (lobby to Haverhill St & Causeway St).,2
+"O, G, COMM",10,732,place-north,"Passageway to Commuter Rail, TD Garden","731, 912",North Station,Use North Station Elevator 731 (passageway to Causeway St).,2
+R,11,733,place-wlsta,Parking lot lobby to pedestrian bridge,734,Wollaston,Use Elevator 734 (platform to Newport Ave lobby).,2
+R,12,734,place-wlsta,Newport Ave lobby to platform,"733, 735",Wollaston,Use Elevator 733 (lobby to bridge) and then Elevator 735 (bridge to platform).,2
+R,13,735,place-wlsta,Platform to pedestrian bridge,734,Wollaston,Use Elevator 734 (platform to Newport Ave lobby).,2
+R,8,736,place-qamnl,Lobby to platform,"805, 810",Quincy Adams,Use nearby Quincy Adams Elevator 806 (platform to lobby).,1
+R,,739,place-nqncy,Pick-up/drop-off area and northern lobby to parking garage,740,North Quincy,Use nearby North Quincy Elevator 740.,1
+R,,740,place-nqncy,Pick-up/drop-off area and northern lobby to parking garage,739,North Quincy,Use nearby North Quincy Elevator 739.,1
+O,9,743,place-ogmnl,Orange Line platform to paid lobby,746,Oak Grove,Use nearby Oak Grove Elevator 746.,1
+O,14,744,place-ogmnl,Washington Street to lobby,"800, 945",Oak Grove,Use Oak Grove Elevator 745 (Lobby to main busway/parking lot).,2
+O,4,745,place-ogmnl,"Busway, parking lot to lobby","744, 945, 800",Oak Grove,"Use Oak Grove Elevator 744 (Lobby to Washington St). Alternately, a shuttle bus is available upon request to transport riders between the Oak Grove busway entrance and Malden Center Station.",2
+O,10,746,place-ogmnl,Orange Line platform to paid lobby,743,Oak Grove,Use nearby Oak Grove Elevator 743.,1
+COMM,,747,place-NHRML-0078,"Track 2 (Boston platform) to Waterfield St, parking",,Winchester Center,Cross Waterfield Rd. Travel 160 ft on Laraway Rd. Take the ramp to the Track 2 inbound platform.,2
+COMM,,748,place-NHRML-0078,"Track 1 (outbound platform) to Waterfield St, parking",749,Winchester Center,Use the ramp located 130 ft south of Elevator 748.,2
+COMM,,749,place-NHRML-0078,Track 1 (outbound platform) to Main St,748,Winchester Center,Use Elevator 748 or the ramp located 130 ft south of Elevator 748.,2
+COMM,not in SWA's spreadsheet,750,place-WML-0177,Track 1 (outbound platform) to street,,Natick Center,Use ramp between Washington St and outbound platform. ,2
+COMM,not in SWA's spreadsheet,751,place-WML-0177,Track 2 (Boston platform) to street,,Natick Center,Use ramp between Washington St and inbound platform. ,2
+R,11,756,place-knncl,Ashmont/Braintree platform to Main Street,"757, 866, 821, 973, 951, 952",Kenmore,Use nearby Kendall/MIT Elevator 757.,1
+R,12,757,place-knncl,Ashmont/Braintree platform to Main Street,"756, 866, 821, 973, 951, 952",Kenmore,Use nearby Kendall/MIT Elevator 756.,1
+G,13,762,place-lech,Platform to North First Street lobby,"763, 764",Lechmere,Use nearby Lechmere Elevator 763.,1
+G,14,763,place-lech,Platform to North First Street lobby,"762, 764",Lechmere,Use nearby Lechmere Elevator 762.,1
+G,5,764,place-lech,Platform to O'Brien Highway lobby,"762, 763",Lechmere,Use nearby Lechmere Elevators 762 or 763 (Platform to N First Street lobby).,2
+G,6,765,place-gilmn,Platform to Medford Street lobby,766,Gilman Square,Use Gilman Square Elevator 766 (Platform to School Street lobby).,2
+G,7,766,place-gilmn,Platform to School Street lobby,765,Gilman Square,Use Gilman Square Elevator 766 (Platform to Community Path lobby).,2
+G,15,767,place-mgngl,Platform to lobby,768,Magoun Square,Use nearby Magoun Square Elevator 768.,1
+G,16,768,place-mgngl,Platform to lobby,767,Magoun Square,Use nearby Magoun Square Elevator 767.,1
+G,8,769,place-balsq,Platform to Broadway lobby,,Ball Square,Use the Boston Ave entrance located at the intersection of Boston Ave & Broadway.,2
+G,17,770,place-mdftf,Platform to lobby,772,Medford/Tufts,Use nearby Medford/Tufts Elevator 772.,1
+G,9,771,place-unsqu,Platform to Prospect Street,,Union Square,Use the accessible walkway that connects the station entrance with Prospect St.,2
+G,18,772,place-mdftf,Platform to lobby,770,Medford/Tufts,Use nearby Medford/Tufts Elevator 770.,1
+R,,777,place-knncl,Alewife platform to Main Street,866,,Use Kendall/MIT Elevator 866 located inside the station entrance.,1
+COMM,,778,place-NBM-0374,Parking to pedestrian bridge,,East Taunton,Please use the accessible ramp for access to the platform.,2
+COMM,,779,place-NBM-0374,Platform to pedestrian bridge,,East Taunton,Please use the accessible ramp for access to the platform.,2
+COMM,222,780,place-WML-0442,"Platform to buses, Union Station",,​Worcester,,2
+COMM,223,781,place-WML-0442,Platform to pedestrian bridge,,​Worcester,,2
+COMM,"this has additional info, I think I grabbed it from a time this elevator was down",782,place-WML-0442,Parking lot to pedestrian bridge ,,Worcester,Passengers may use the elevators located at 2 Washington Sq for ADA access to the platform.,2
+COMM,219,783,place-WML-0442,Lobby to platform,,Framingham/​Worcester,Use the elevator at the 45 Shrewsbury St. parking lot entrance for accessible access to the platform.,2
+O,19,802,place-state,"Oak Grove platform to Forest Hills, Wonderland platforms","967, 974, 975",State,Use nearby State Elevator 967.,1
+O,15,803,place-state,"Forest Hills platform to Washington Street, Milk Street","975, 892, 891",State,,2
+G,16,804,place-pktrm,"Government Center & North lobby to Tremont Street, Winter Street","892, 979, 978, 812, 823",Park Street,Use Downtown Crossing Elevator 892 (lobby to Washington St & Winter St).,2
+R,20,805,place-qamnl,Lobby to platform,"736, 810",Quincy Adams,Use nearby Quincy Adams Elevator 736 (platform to lobby).,1
+R,21,806,place-qamnl,Lobby to parking garage,807,Quincy Adams,Use nearby Quincy Adams Elevator 807 (lobby to parking garage).,1
+R,22,807,place-qamnl,Lobby to parking garage,806,Quincy Adams,Use nearby Quincy Adams Elevator 806 (lobby to parking garage).,1
+R,17,808,place-pktrm,"Red Line center platform to Government Center & North platform, Winter Street Concourse","978, 979",Park Street,Use Elev 979 (Red Line to Green Line) & Elev 978 (Green Line to Boston Common).,2
+R,6,810,place-qnctr,Red Line platform to lobby,"805, 806",Quincy Center,Use shuttle bus to/from Quincy Adams. ,4
+R,7,811,place-brntn,Red Line platform to lobby,"805, 810",Braintree,Use shuttle bus to/from Quincy Adams.,4
+G,18,812,place-pktrm,Green Line underpass to Government Center & North platform,"808, 978, 804, 979",Park Street,,2
+R,11,813,place-alfcl,Platform to main lobby,961,Alewife,Use Alewife Elevator 961 (platform to Russell Field lobby).,2
+R,23,814,place-alfcl,"Main lobby to street, parking garage",815,Alewife,Use nearby Alewife Elevator 815 (lobby to street and parking garage).,1
+R,24,815,place-alfcl,"Main lobby to street, parking garage",814,Alewife,Use nearby Alewife Elevator 814 (lobby to street and parking garage).,1
+R,8,816,place-davis,Platform to lobby,"821, 973",Davis,A shuttle bus to/from Harvard is available.,4
+R,9,817,place-davis,Lobby to College Avenue,"821, 973",Davis,A shuttle bus to/from Harvard is available.,4
+R,12,821,place-harsq,Lobby to Harvard Square,973,Harvard,Use Harvard Elevator 973 (upper busway to Brattle St).,2
+G,19,823,place-pktrm,Green Line underpass to Copley & West platform,"808, 978, 804, 979",Park Street,,2
+R,20,830,place-jfk,Braintree branch platform to lobby,"831, 880, 879",JFK/UMass,,3
+R,21,831,place-jfk,Ashmont branch platform to lobby,"830, 880, 879",JFK/UMass,,3
+O,22,840,place-sull,Center platform to lobby,881,Sullivan,"Use Sullivan Elev 881 (Oak Grove platform), then cross through to the center platform.",2
+"O, COMM",10,841,place-forhl,Commuter Rail platform to lobby,"850, 849, 853, 854, 855, 856,724",Forest Hills,See station staff or train conductor for help.,5
+O,23,842,place-forhl,Orange Line platform to main upper lobby,724,Forest Hills,Use Forest Hills Elev 724 (Subway platform to Arborway lobby).,2
+O,24,843,place-forhl,Lower busway to upper lobby,,Forest Hills,See station staff for assistance traveling between lobby and lower busway.,2
+O,11,844,place-grnst,Platform to paid lobby,842,Green Street,Use shuttle bus to/from Forest Hills.,4
+O,12,845,place-sbmnl,Platform to paid lobby,846,Stony Brook,Use shuttle bus to/from Stony Brook.,4
+O,13,846,place-jaksn,Platform to paid lobby,"845, 847",Jackson Sq,Use shuttle bus to/from Stony Brook.,4
+O,14,847,place-rcmnl,Platform to paid lobby,"846, 850",Roxbury Crossing,Use shuttle bus to/from Ruggles.,4
+O,25,848,place-rugg,Lobby to lower busway side platform,728,Ruggles,See station staff for help traveling between lobby and lower busway.,2
+"O, COMM",15,849,place-rugg,Commuter Rail platform to upper lobby,"850, 853, 854, 855, 856",Ruggles,See station staff or train conductor for help.,5
+O,16,850,place-rugg,Orange Line platform to upper lobby,"846, 847",Ruggles,Use shuttle bus to/from Jackson Square.,4
+O,17,851,place-rugg,Forsyth Street to upper lobby,N/A,Ruggles,Shuttle bus available on request between Forsyth St entrance and the Ruggles upper busway (lobby). ,4
+O,18,852,place-masta,Platform to paid lobby,853,Mass Ave,Use shuttle bus to/from Back Bay. ,4
+O,19,853,place-bbsta,Orange Line platform to lobby,852,Back Bay,Use shuttle bus to/from Mass Ave.,4
+"O, COMM",20,854,place-bbsta,Commuter Rail track 2 to lobby,"849, 850, 841, 842",Back Bay,See station staff or train conductor for help.,5
+"O, COMM",21,855,place-bbsta,Commuter Rail tracks 1 and 3 to lobby,"849, 850, 841, 842",Back Bay,See station staff or train conductor for help.,5
+"O, COMM",22,856,place-bbsta,Commuter Rail tracks 5 and 7 to lobby,"849, 850, 841, 842",Back Bay,See station staff or train conductor for help.,5
+O,23,857,place-tumnl,Lobby to Washington Street,"853, 876, 922",Tufts Medical Center,Use shuttle bus to/from Back Bay.,4
+O,24,858,place-tumnl,Oak Grove platform to Washington Street lobby,"853, 859",Tufts Medical Center,Use shuttle bus to/from Back Bay.,4
+O,25,859,place-tumnl,Forest Hills platform to Washington Street lobby,"853, 858",Tufts Medical Center,Use shuttle bus to/from Back Bay.,4
+R,26,860,place-cntsq,Alewife platform to Massachusetts Avenue,"861, 821, 973",Central,,3
+R,27,861,place-cntsq,Ashmont/Braintree platform to Massachusetts Avenue,"860, 821, 973,  863, 866",Central,,3
+O,13,864,place-welln,Oak Grove platform to lobby,865,Wellington ,Use Wellington Elev 865 (center platform).,2
+O,26,865,place-welln,Forest Hills platform to lobby,864,Wellington,Use Wellington Elev 864 (Oak Grove platform).,2
+R,28,866,place-knncl,Alewife platform to Main Street,777,Kendall/MIT,Please use nearby Kendall/MIT Elevator 777.,1
+R,29,867,place-brdwy,Platform to lobby,"872, 879, 880",Broadway,Shuttle bus to/from Andrew is available.,4
+R,30,868,place-brdwy,Lobby to street,"872, 879, 880",Broadway,Shuttle bus to/from Andrew is available.,4
+R,27,869,place-dwnxg,Alewife platform to Summer Street Concourse,"998, 999",Downtown Crossing,Use Elevators 998 or 999 (Red Line Passageway to Oak Grove platform).,2
+R,28,870,place-dwnxg,Ashmont/Braintree platform to Summer Street Concourse,"979, 978",Downtown Crossing,,3
+R,31,872,place-andrw,Lobby to street,"868, 867",Andrew,Shuttle bus to/from Broadway is available.,4
+O,29,876,place-chncl,"Oak Grove platform to Washington St, Essex St","922, 857, 858, 859",Chinatown,,3
+R,30,879,place-andrw,Ashmont/Braintree platform to lobby,"880, 872",Andrew,,3
+R,32,880,place-andrw,Alewife platform to lobby,"879, 872",Andrew,,3
+O,14,881,place-sull,Oak Grove platform to lobby,840,Sullivan,Use Sullivan Elevator 840 to access the center platform.,2
+B,33,884,place-rbmnl,Bowdoin platform to lobby,"885, 709, 710",Revere Beach,,3
+B,34,885,place-rbmnl,Wonderland platform to lobby,"884, 709, 710",Revere Beach,,3
+B,35,886,place-bmmnl,Bowdoin platform to lobby,"887, 884, 885",Beachmont,,3
+B,36,887,place-bmmnl,Wonderland platform to lobby,"886, 884, 885",Beachmont,,3
+B,37,889,place-wimnl,Bowdoin platform to pedestrian bridge,"712, 714, 931, 932",Wood Island,,3
+B,38,890,place-wimnl,Wonderland platform to pedestrian bridge,"712, 714, 931, 932",Wood Island,,3
+O,31,891,place-dwnxg,Oak Grove platform to Franklin Street,,Downtown Crossing,Use Elevator at 101 Arch St (101 Arch St to Summer St concourse),2
+O,32,892,place-dwnxg,"Forest Hills platform to Washington Street, Winter Street",804,Downtown Crossing,Use Park St Elevator 804 at Tremont St & Winter St.,2
+"R, COMM",39,896,place-qnctr,Commuter Rail platform to lobby,"810, 805, 830, 831",Quincy Center,,5
+R,15,897,place-nqncy,Hancock Street parking to northern lobby,900,North Quincy,"At the street level, travel across the parking lot to the south lobby/busway. At the south lobby, use North Quincy Elevator 900 to reach the platform.",2
+R,40,898,place-nqncy,Newport Avenue parking to northern lobby,900,North Quincy,Use North Quincy Elevator 900 in the main lobby.,2
+R,16,899,place-nqncy,Platform to northern lobby,900,North Quincy,Use Elevator 900 (platform to south lobby).,2
+R,17,900,place-nqncy,"Platform to main lobby, busway","897, 898, 899",North Quincy,Use Elevators 899 & 897 (north lobby).,2
+"R, SL",33,901,place-sstat,Ashmont/Braintree platform to Silver Line drop-off platform and lobby,"918, 927, 919",South Station,,2
+"O, G",34,903,place-haecl,Oak Grove platform to Congress Street lobby,"904, 905, 906, 907, 908",Haymarket,,2
+"O, G",35,904,place-haecl,Forest Hills platform to Congress Street lobby,"903, 905, 906, 907, 908",Haymarket,,2
+"O, G",36,905,place-haecl,Underpass to Forest Hills platform,"904, 903, 906, 907, 908",Haymarket,,2
+"O, G",37,906,place-haecl,"Underpass to Green Line platforms, busway","903, 904, 905, 907, 908",Haymarket,,2
+"O, G",38,907,place-haecl,Underpass to Oak Grove platform,"903, 904, 905, 906, 908",Haymarket,,2
+G,39,908,place-haecl,"Green Line lobby to busway, Sudbury Street, New Chardon Street","904, 905, 906, 907, 903",Haymarket,,2
+"O, G, COMM",40,909,place-north,"Orange Line, Green Line lobby to Valenti Way","912, 731",North Station,Use North Station Elevator 912 (lobby to Causeway St).,2
+"O, G, COMM",41,910,place-north,"Lobby to Forest Hills, Copley & West platform","911, 905, 906, 907",North Station,,3
+"O, G, COMM",42,911,place-north,Oak Grove platform to paid lobby,"910, 905, 906, 907",North Station,,3
+"O, G, COMM",41,912,place-north,"Orange Line, Green Line lobby to Causeway Street","731, 732, 909 ",North Station,Use North Station Elevator 731 (passageway to Causeway St).,2
+B,42,913,place-aqucl,Wonderland platform to State Street lobby,"924, 925",Aquarium,Use Aquarium Elev 924 (Wonderland platform to Atlantic Ave lobby).,2
+B,43,914,place-aqucl,Bowdoin platform to State Street lobby,"923, 925",Aquarium,Use Aquarium Elev 923 (Bowdoin platform to Atlantic Ave lobby).,2
+B,44,915,place-aqucl,State Street lobby to street,"923, 924, 925",Aquarium,Use Aquarium Elevator 925 (Atlantic Ave lobby to street).,2
+G,43,917,place-prmnl,Lobby to Huntington Avenue,,Prudential,Take route 39 bus to/from Northeastern.,4
+"R, SL",45,918,place-sstat,Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby,"901, 927, 919",South Station,,2
+"R, SL",46,919,place-sstat,Alewife platform to Airport/Design Center/Chelsea platform,"927, 901",South Station,Use Elevators 901 (Silver Line to lobby) and 927 (platform to Silver Line).,2
+G,44,920,place-prmnl,Heath Street platform to lobby,"921, 917, 977, 976",Prudential,,3
+G,45,921,place-prmnl,Lechmere platform to lobby,"920, 917, 977, 976",Prudential,,3
+O,46,922,place-chncl,"Forest Hills platform to Boylston St, Washington St","876, 857, 858, 859",Chinatown,,3
+B,47,923,place-aqucl,Bowdoin platform to Atlantic Avenue lobby,"914, 915",Aquarium,Use Aquarium Elevator 914 (Bowdoin platform to State St lobby).,2
+B,48,924,place-aqucl,Wonderland platform to Atlantic Avenue lobby,"913, 915",Aquarium,Use Aquarium Elevator 913 (Wonderland platform to State St lobby).,2
+B,49,925,place-aqucl,Atlantic Avenue lobby to Long Wharf,"913, 914, 915",Aquarium,Use Aquarium Elevator 915 (State St lobby to street).,2
+R,50,926,place-sstat,"Subway Lobby to Atlantic Avenue, Summer Street","949, 6476",South Station,Use South Station Elevator 949 (lobby to Dewey Sq).,2
+"R, SL",51,927,place-sstat,Alewife platform to Silver Line Drop-off platform,"919, 918",South Station,Use South Station Elevators 918 and 919.,2
+COMM,47,928,place-ER-0115,Platform to lobby,,Lynn,Please contact station personnel or conductor for alternative service.,5
+COMM,25,929,place-ER-0115,Street to parking garage,930,Lynn,Use nearby Lynn Parking Garage Elevator 930.,1
+COMM,26,930,place-ER-0115,Street to parking garage,929,Lynn,Use nearby Lynn Parking Garage Elevator 929.,1
+B,52,931,place-aport,Wonderland platform to paid pedestrian bridge,"956, 955",Airport,,2
+B,53,932,place-aport,Bowdoin platform to paid pedestrian bridge,"955, 956",Airport,,2
+O,48,933,place-ccmnl,Paid lobby to platform,"840, 881",Community College,Use shuttle to/from Sullivan.,4
+S,49,934,place-wtcst,Lobby to World Trade Center Avenue,"935, 901, 927",World Trade Center,,3
+S,50,935,place-wtcst,South Station platform to lobby,"936, 937, 938",World Trade Center,,3
+S,51,936,place-wtcst,Airport/Design Center/Chelsea platform to lobby,"935,  937, 938",World Trade Center,,3
+S,52,937,place-crtst,South Station platform to lobby,"938, 935, 936, 901, 918, 919, 927",Courthouse,,3
+S,53,938,place-crtst,Airport/Design Center/Chelsea platform to lobby,"937, 935, 936, 901, 918, 919, 927",Courthouse,,3
+S,18,939,place-crtst,"Lobby to Seaport Boulevard, Thomson Place",940,Courthouse,"Use Courthouse Elevator 940 (Lobby to Seaport Boulevard, Fan Pier Boulevard).",2
+S,19,940,place-crtst,"Lobby to Seaport Boulevard, Fan Pier Boulevard",939,Courthouse,"Use Courthouse Elevator 939 (Lobby to Seaport Boulevard, Thomson Place).",2
+"O, COMM",54,944,place-mlmnl,Lobby to Commuter Rail platform,"945, 911, 731, 732",Malden Center,Please see station personnel or conductor for assistance.,5
+"O, COMM",55,945,place-mlmnl,Lobby to Orange Line platform,"800, 801",Malden Center,Use shuttle bus to/from Oak Grove.,4
+R,56,946,place-shmnl,Platform to paid lobby,"831, 830",Savin Hill,Use shuttle bus to/from JFK/UMass.,4
+R,57,947,place-shmnl,Sydney Street to unpaid lobby,,Savin Hill,Use main entrance on Savin Hill Ave.,2
+G,20,948,place-kencl,Lobby to Commonwealth Avenue,972,Kenmore,Use Kenmore Elevator 972 at the Kenmore busway.,2
+R,54,949,place-sstat,Lobby to Dewey Square,"926, 6476",South Station,"Use South Station Elevator 926 (lobby to Atlantic Ave, Summer St).",2
+R,55,951,place-chmnl,Ashmont/Braintree platform to lobby,"952, 866, 863",Charles/MGH,,3
+R,56,952,place-chmnl,Alewife platform to lobby,"951, 866, 863",Charles/MGH,,3
+R,58,953,place-smmnl,Alewife platform to lobby,"954, 957,958, 968, 969, 970",Shawmut,,3
+R,59,954,place-smmnl,Ashmont platform to lobby,"953, 957, 958, 968, 969, 970",Shawmut,,3
+B,60,955,place-aport,Bremen Street lobby to unpaid pedestrian bridge,"932, 931",Airport,,2
+B,57,956,place-aport,Busway lobby to unpaid pedestrian bridge,"931, 932",Airport,,2
+R,61,957,place-fldcr,Paid lobby to Alewife platform,"958, 953, 954",Fields Corner,,3
+R,62,958,place-fldcr,Paid lobby to Ashmont platform,"953, 964, 957",Fields Corner,,3
+R,21,961,place-alfcl,"Platform to Russell Field, Rindge Avenue lobby",813,Alewife,Use Alewife Elevator 813 (platform to main lobby).,2
+G,63,962,place-armnl,Copley & West platform to lobby,"963, 812, 823, 976, 977",Arlington,,3
+G,64,963,place-armnl,Park Street & North platform to lobby,"962, 812, 823, 976, 977",Arlington,,3
+G,65,964,place-armnl,Lobby to Boylston Street,"976, 977",Arlington,Use shuttle bus to/from Copley.,4
+B,22,965,place-mvbcl,"Platform to Maverick Square, busway",966,Maverick,Use Maverick Elevator 966 (platform to Lewis Courtyard).,2
+B,23,966,place-mvbcl,Platform to Lewis Courtyard,965,Maverick,Use Maverick Elevator 965 (platform to Maverick Sq).,2
+O,27,967,place-state,"Oak Grove platform to Forest Hills, Wonderland platforms","974, 975, 802",State,Use nearby State Street Elevator 802. ,1
+R,24,968,place-asmnl,Alewife platform to Peabody Square lobby,969,Ashmont,Use Ashmont Elevator 969 located in the busway lobby.,2
+R,25,969,place-asmnl,Alewife platform to Mattapan Line lobby,968,Ashmont,Use Ashmont Elevator 968 located in the Peabody Sq lobby.,2
+R,66,970,place-asmnl,"Ashmont platform to Mattapan Line lobby, busway",,Ashmont,See a station personnel or use a station call box to request help,5
+G,67,971,place-kencl,Westbound platform to lobby,"972, 948, 976, 977",Kenmore,,3
+G,68,972,place-kencl,"Park Street & North platform to lobby, busway","971, 948, 977, 976",Kenmore,,3
+R,26,973,place-harsq,Upper busway to Brattle Square,821,Harvard,"Use Harvard Elevator 821 (lobby to JFK St, Brattle St, & Mass Ave).",2
+B,58,974,place-state,"Bowdoin platform to Congress Street, 60 State Street","975, 967, 802",State,Use State Elevator 975 (Wonderland platform to 53 State St).,2
+B,59,975,place-state,"Wonderland platform to Congress Street, 53 State Street","974, 967, 802",State,Use State Elevator 974 (Bowdoin platform to 60 State St).,2
+G,69,976,place-coecl,Park Street & North platform to Boylston Street,"977, 962, 963, 972, 971",Copley,,3
+G,70,977,place-coecl,"Kenmore & West, Heath Street platform to Boylston Street","976, 962, 963, 920, 921, 972, 971",Copley,,3
+G,60,978,place-pktrm,Copley & West platform to Boston Common,"804, 808, 979, 812, 823, 979",Park Street,,2
+R,61,979,place-pktrm,Red Line center platform to Copley & West platform,"808, 804",Park Street,Use Elev 808 (Red Line to lobby) & Elev 804 (lobby to Tremont St).,2
+G,62,980,place-spmnl,Copley & West platform to lobby,981,Science Park/West End,,3
+G,63,981,place-spmnl,Lechmere & North platform to lobby,980,Science Park/West End,,3
+R,27,982,place-portr,Lobby to Somerville Avenue & Mass Avenue,985,Porter,Use nearby Porter Elevator 985 (lobby to Somerville Ave).,2
+R,28,983,place-portr,Red Line platforms to lobby,987,Porter,Use nearby Porter Elevator 987 (Red Line platforms to lobby).,1
+R,28,985,place-portr,Lobby to Somerville Avenue,982,Porter,Use nearby Porter Elevator 982 (lobby to Somerville Ave and Mass Ave.,2
+"R, COMM",71,986,place-portr,Commuter Rail platform to lobby,896,Porter,,5
+R,29,987,place-portr,Red Line platforms to lobby,983,Porter,Use nearby Porter Elevator 983 (Red Line platform to lobby).,1
+COMM,198,990,place-WML-0025,Street to Track 5 (South Station platform) and bridge,991,Lansdowne,Please nearby Landsdowne Elevator 991.,1
+COMM,199,991,place-WML-0025,Track 5 (South Station platform) to bridge,990,Lansdowne,Please nearby Landsdowne Elevator 990.,1
+COMM,200,992,place-WML-0025,Track 7 (outbound platform) to west side of bridge,993,Lansdowne,Please nearby Landsdowne Elevator 993.,1
+COMM,201,993,place-WML-0025,Track 7 (outbound platform) to east side of bridge,992,Lansdowne,Please nearby Landsdowne Elevator 992.,1
+COMM,30,994,place-ER-0183,Parking garage to platform walkway,995,Beverly,Use nearby Beverly Elevator 995.,1
+COMM,31,995,place-ER-0183,Parking garage to platform walkway,994,Beverly,Use nearby Beverly Elevator 994.,1
+COMM,32,996,place-ER-0168,Bridge St to parking garage to busway and platforms,997,Salem,Use nearby Salem Elevator 997.,1
+COMM,33,997,place-ER-0168,Bridge St to parking garage to busway and platforms,996,Salem,Use nearby Salem Elevator 996.,1
+O,34,998,place-dwnxg,Oak Grove platform to Alewife platform,"999, 869",Downtown Crossing,Use nearby Downtown Crossing Elevator 999.,1
+O,35,999,place-dwnxg,Oak Grove platform to Alewife platform,"998, 869",Downtown Crossing,Use nearby Downtown Crossing Elevator 998.,1
+"R, COMM",208,6476,place-sstat,"Red Line, Silver Line SL1/SL2/SL3 lobby to Commuter Rail lobby","926, 949",South Station,"Use South Station Elevator 926 (Subway Lobby to Atlantic Avenue, Summer Street).",2
+COMM,no elevator numbers,elev_3b81_7260_395,place-NEC-1659,Lobby and platform to garage,,Wickford Junction,Please use nearby Wickford Junction garage elevator.,1
+COMM,no elevator numbers,elev_3b81_7260_396,place-NEC-1659,Lobby and platform to garage,,Wickford Junction,Please use nearby Wickford Junction garage elevator.,1
+COMM,no elevator numbers,elev_3b81_c387_397,place-NEC-1659,North end of platform to garage,,Wickford Junction,Use the elevators at the south end of the garage.,1
+COMM,213,elev_5a7e_af2a_392,place-NEC-2173,Lobby to pedestrian bridge,,Route 128,,100
+COMM,214,elev_7a57_3d92_393,place-NEC-1768,Walkway to platform,,TF Green Airport,,100
+COMM,215,elev_7a57_3d92_394,place-NEC-1768,Walkway to platform,,TF Green Airport,,100
+COMM,no elevator numbers. getting shuttle info off SWA sheet,elev_99c7_af2a_390,place-NHRML-0254,Lobby to pedestrian bridge,,Lowell,,4
+COMM,no elevator numbers. getting shuttle info off SWA sheet,elev_99c7_c4e9_389,place-NHRML-0254,Platform 1 to pedestrian bridge,,Lowell,,4
+COMM,no elevator numbers,elev_b748_c4e7_398,place-NEC-1891,"Track 1 (outbound platform) to Pine St, Barton St",,Pawtucket/Central Falls,Please use the elevator located directly across the hallway.,1
+COMM,no elevator numbers,elev_b748_c4e7_399,place-NEC-1891,"Track 1 (outbound platform) to Pine St, Barton St",,Pawtucket/Central Falls,Please use the elevator located directly across the hallway.,1
+COMM,no elevator numbers or other info,elev_c2ed_07bd_390,place-NEC-1851,Lobby to tracks 1 and 2,,Providence,,100
+COMM,no elevator numbers or other info,elev_c2ed_e7ea_391,place-NEC-1851,Lobby to tracks 3 and 5,,Providence,,100
+O,,790,place-jaksn,Platform to paid lobby,,Jackson Sq,"Use a shuttle bus to Jackson Square, or take bus route 22 to Roxbury Crossing. To request the shuttle bus, find station personnel or use a station call box.",4
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,225,,,,,,,

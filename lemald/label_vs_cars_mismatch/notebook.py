@@ -124,10 +124,21 @@ def _(mo):
     )
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Splunk query to genrate the CSV for the below query:
+    ```
+    index="rtr-prod" updated_vehicle_from_heartbeat | rex field=consist "{.*, (?<consist_list>\[.*\])}" | table _time, vehicle_id, consist_list
+    ```
+    """)
+
+
 @app.cell
 def _(mo):
     _df = mo.sql(
         f"""
+
         CREATE OR REPLACE TABLE subwayside_consist AS SELECT _time AS time, vehicle_id, consist_list::JSON::VARCHAR[] AS consist FROM read_csv("/Users/emaldonado/Downloads/subwayside_consists_1118.csv");
         """
     )
